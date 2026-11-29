@@ -25,6 +25,7 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:42px;align-items
 .contents h2{font-size:19px;margin-bottom:10px}
 .contents ol{list-style:none;padding:0;margin:0}
 .contents li{border-top:1px solid var(--line)}
+.contents h3{font-size:14px;margin:13px 0 5px}
 .contents a{display:block;padding:7px 0;text-decoration:none;font-size:14px;line-height:1.5}
 .contents a:hover{text-decoration:underline}
 .contents span,.years{display:block;color:var(--accent);font-variant-numeric:tabular-nums;font-size:13px}
@@ -33,6 +34,8 @@ article h2,.lab h2{font-size:27px;margin:4px 0 14px}
 article h3{font-size:17px;margin:16px 0 3px}
 article p+p,.lab p+p{margin-top:10px}
 .question{border-left:3px solid #a88049;padding-left:12px;margin:15px 0;color:var(--dark)}
+.case-next{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-weight:700}
+.reading-divider{font-size:24px;margin:8px 0 12px}
 .sources{font-size:14px;color:var(--muted);padding-left:1.4em;margin:5px 0 13px}
 .sources li+li{margin-top:4px}
 .related{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
@@ -77,46 +80,56 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
   <div>
     <a href="./">← 价值投资档案馆</a>
     <h1>价值投资史</h1>
-    <p>把投资决定放回它发生的年代。先看当时的制度、信息和资金约束，再读交易结果。七篇选读从美国证券分析传统写到跨境配置与印度本土实践。</p>
+    <p>沿着四组真实交易，重做一次投资判断。每章先看投资人当时能知道什么，再算买价和回报，最后用后来的结果检查原先的假设。</p>
   </div>
 </header>
 <main>
   <nav class="contents" id="contents" aria-label="历史章节">
     <h2>章节目录</h2>
+    <h3>主线精读</h3>
+    <ol>
+      <li><a href="#sanborn"><span>买到什么权利</span>Sanborn Map 的折价</a></li>
+      <li><a href="#geico"><span>利润怎样变成现金</span>四次走进 GEICO</a></li>
+      <li><a href="#compounders"><span>什么价格值得付</span>See’s 与 Dexter</a></li>
+      <li><a href="#crisis"><span>判断错了能撑多久</span>2008 年高盛与 Oaktree</a></li>
+    </ol>
+    <h3>延伸阅读</h3>
     <ol>
       <li><a href="#disclosure"><span>1920 年代至 1934 年</span>价格之外，去哪里找证据</a></li>
-      <li><a href="#geico"><span>1948–1996</span>四次走进 GEICO</a></li>
-      <li><a href="#compounders"><span>1972 与 1993</span>两次为竞争优势付钱</a></li>
       <li><a href="#factor"><span>1992–1994</span>低估值作为一组股票的特征</a></li>
-      <li><a href="#crisis"><span>2008 年 9 月</span>危机里谁还能提供资本</a></li>
       <li><a href="#japan"><span>2019–2024</span>跨境所有权与日本商社</a></li>
       <li><a href="#nalanda"><span>2020–2023</span>印度长期投资的证据</a></li>
+      <li><a href="#tidewater"><span>2023–2024</span>Tidewater 的日租金能留住吗？</a></li>
       <li><a href="#sanborn-lab">复盘工作台 · Sanborn Map</a></li>
     </ol>
   </nav>
   <div>
-    <article id="disclosure">
-      <p class="years">1920 年代至 1934 年</p>
-      <h2>价格之外，去哪里找证据</h2>
-      <p>格雷厄姆研究北方管线时，公司的交易价格只告诉他市场肯付多少。监管系统留下的另一本账才告诉他公司拥有什么。他从州际商务委员会的申报材料里寻找可变现的证券，再追问有多少是管道业务确实需要的储备。即使答案对股东有利，钱还在公司手里，必须研究股东能否推动分派。</p>
-      <p>1929 年股灾和随后展开的调查，暴露了证券市场在发行、交易和披露上的问题。美国 1933 年《证券法》建立公开发行的联邦披露框架，1934 年《证券交易法》建立 SEC 并推进持续报告。同一年，格雷厄姆与多德出版《证券分析》。制度改变了研究者能取得什么资料，证券分析则提供了一套把资料转化为价格判断的方法。</p>
-      <p>这里最容易被忽略的是样本选择。北方管线留下的是一宗有行动路径的折价案例。倘若公司需要那些资产持续经营，或投资者无法推动分派，估值表上的流动资产和股东手中的现金之间还隔着很远。</p>
-      <p class="question"><strong>复盘问题</strong>　把北方管线换成没有明确催化剂的小股东持仓，你会在哪个日期用什么证据重新评估？</p>
+    <article id="sanborn">
+      <p class="years">买到什么权利 · 1958–1960</p>
+      <h2>Sanborn Map：便宜的资产，谁能拿到手？</h2>
+      <p>Sanborn 为保险公司制作火险地图。多年经营积下的利润，被公司拿去买了股票和债券。后来，保险公司逐渐改变评估火险的方式，地图业务的税后利润从 1930 年代末每年超过 50 万美元，降到 1958 和 1959 年各不足 10 万美元。地图难卖了，证券组合却还在。</p>
+      <h3>买股之前，先算这 20 美元是什么</h3>
+      <p>巴菲特在合伙人信里回顾，1958 年 Sanborn 的股票每股约 45 美元，手中的证券却值每股约 65 美元。差额是 20 美元，约相当于证券价值的 31%。这是当时的市场报价和资产截面。要判断有没有安全边际，还得问：卖掉证券要交多少税？地图业务要留多少钱？谁能决定把剩下的钱发出来？</p>
+      <p>假设组合价值先跌 20%，每股就只剩 52 美元。再扣 10 美元的税费和经营留存，能释放的只剩 42 美元，还没折现，也没算地图业务本身的价值。仅凭证券组合，这个情景下已经撑不起 45 美元的买价。正因为便宜有条件，报价和资产价值之间那 20 美元不能直接当作利润。</p>
+      <h3>后来，价差是怎么兑现的？</h3>
+      <p>巴菲特和其他大股东推动的方案，让愿意退出的股东用 Sanborn 股票换取组合里的证券。据合伙人信，约 72% 的股份参加了交换，地图业务保留了超过 125 万美元的政府和市政债券作为储备。利润兑现靠一次具体的股东行动。跟投的小股东即使看到了同样的折价，也未必握有同样的表决权、合作伙伴或时间。</p>
+      <p class="question"><strong>带回自己的研究</strong>　给一家资产折价公司写两份估值。一份按三年内能分配估，一份按一直留在公司估。若买入理由只在第一种情况下成立，把能推动分配的人和最迟兑现日写清楚。</p>
       <h3>文献</h3>
-      <ul class="sources">
-        <li><a href="https://www.sec.gov/files/about/annual_report/1944.pdf">SEC 首十年报告</a> · 制度沿革</li>
-        <li><a href="https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1977/rf-v1977-n1-4731-pdf.pdf">Kahn 与 Milne 的格雷厄姆访谈与传记</a> · 事后回忆和研究</li>
-        <li><a href="https://business.columbia.edu/heilbrunn/about/valueinvestinghistory">哥伦比亚商学院价值投资历史</a> · 教学及出版背景</li>
-      </ul>
-      <div class="related"><a href="./#case-study-northpipe">北方管线案例</a><a href="#sanborn-lab">用 Sanborn Map 演算折价</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+      <ul class="sources"><li><a href="https://buffett-letters.com/en/02-letters/partnership/1960-Partnership-Letter">巴菲特 1960 年度合伙人信（原信转录）</a> · 地图业务、证券价值与换股安排</li></ul>
+      <div class="related"><a href="#sanborn-lab">亲手算一次折价</a><a href="#disclosure">延伸：格雷厄姆从哪里找到资产线索</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+      <p class="case-next"><a href="#geico">下一章：要是资产不出售，经营怎么给股东赚钱？ →</a></p>
     </article>
 
     <article id="geico">
-      <p class="years">1948–1996</p>
+      <p class="years">利润怎样变成现金 · 1948–1996</p>
       <h2>四次走进 GEICO</h2>
       <p>1948 年 Graham–Newman 买入 GEICO，随后向股东分派股份。到 1951 年，年轻的巴菲特拜访公司，向洛里默·戴维森了解直销模式和承保，再在当年的文章里列出保费增长、承保利润和同行对照。把这篇文章与后来的股东信分开读，可以看见当时他用哪些数据来支持成本优势。</p>
       <p>1970 年代初，公司管理层低估赔付成本，使保单定价不足。低分销成本依然有价值，实际承保却一度把 GEICO 推到破产边缘。1976 年，Jack Byrne 接手并着手修复经营，伯克希尔在下半年买入大额持仓。这一阶段要估的是修复能否赶在资本耗尽之前发生。</p>
       <p>1996 年 1 月 2 日完成全资收购，问题又变了。全资控制带来的税务和经营益处，需要和买余下股份所付的价格比较。巴菲特在 1996 年股东信里还解释了原有股份在分步收购会计下的账面调整。这使近半世纪的案例同时串起经营价值、证券权利和会计口径。</p>
+      <h3>把「成本低」拆开算</h3>
+      <p>假设两家车险公司各收 100 元保费，最终赔付都是 70 元。传统渠道花 25 元，直销只花 15 元，两家的承保利润分别是 5 元和 15 元。但如果直销公司把实际赔付低估了 20 元，赔付从 70 变成 90，原来预期的 15 元利润就变成 5 元亏损。直销省下的钱还在，承保照样亏。这个简化例子对应 1970 年代 GEICO 的教训。</p>
+      <p>保险公司往往先收保费，后付赔款，中间暂时留在账上的资金叫浮存金。赔款迟早要付。用这笔钱投资之前，要看承保亏损有多大、赔付款什么时候到期，以及能不能随时拿出钱。分析保险股时，把承保结果和投资收益分开，盈利年份也要检查以前少提的赔款准备金会不会在以后补上。</p>
+      <p>按 1995 年股东信，到 1980 年底，伯克希尔累计投入约 4,570 万美元，持有 GEICO 三分之一。之后约十五年没有继续买入，由于 GEICO 回购自己的股票，伯克希尔的持股比例升到约一半。1995 年谈定购买余下股份的价格约 23 亿美元。前一个数字是早期累计投入，后一个是取得全资控制的对价，两笔钱面对的风险、时间和权利都不同。</p>
       <table class="decision-table">
         <caption>同一家公司，四次不同的决策</caption>
         <thead><tr><th scope="col">年份</th><th scope="col">买方与交易</th><th scope="col">需要查证的问题</th></tr></thead>
@@ -135,45 +148,47 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
         <li><a href="https://www.berkshirehathaway.com/letters/1996.html">伯克希尔 1996 年股东信</a> · 全资收购及会计处理</li>
       </ul>
       <div class="related"><a href="./#history-geico">GEICO 在大事年表中的位置</a><a href="./#lesson-quality">商业质量专题</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+      <p class="case-next"><a href="#compounders">下一章：看懂了生意，多少钱才值得付？ →</a></p>
     </article>
 
     <article id="compounders">
-      <p class="years">1972 与 1993</p>
+      <p class="years">什么价格值得付 · 1972 与 1993</p>
       <h2>两次为竞争优势付钱</h2>
       <p>1972 年 Blue Chip Stamps 买下 See’s Candy。伯克希尔 2007 年股东信回顾，买价 2,500 万美元，收购时年税前利润不到 500 万美元，经营所需资本约 800 万美元。读这宗交易时，核心证据是几十年里利润和经营资本各增加了多少。产品提价或销量增长带来的利润，只有扣除为此投入的资本，才能变成可供母公司另行配置的现金。</p>
+      <h3>这块利润是怎么赚来的？</h3>
+      <p>顾客买糖果时就付钱，See’s 很少为应收账款垫资。生产和销售周转快，也用不着压太多库存。到 2007 年，税前利润达到 8,200 万美元，经营所需资本仅由 800 万增到 4,000 万美元。粗算，年利润比收购时多了约 7,700 万美元，三十多年间只多占用 3,200 万美元经营资本。这两个端点能说明增长用了多少资本，不能直接当成年度投资回报率。</p>
+      <p>同一封信给了一个好对照。FlightSafety 有竞争优势，客户需要反复培训，但新机型要购置新的模拟器。1996 到 2007 年，它的年税前经营利润增加 1.59 亿美元，固定资产净额增加 5.09 亿美元。两门生意都能增长，股东能拿走的现金却不同。估值时，先扣当年为维持经营和支持预计增长要投入的现金，再给剩下那部分定价。</p>
+      <h3>用当时的买价倒推预期</h3>
+      <p>假设明年股东能拿到 100 万元，以后每年也一样。若你要求 10% 的回报，这串现金的现值就是 1,000 万元。若卖家要 2,000 万元，同样的折现率下，在这个简化模型里就要假设从明年起，现金能一直以 5% 增长。接下来该查的是：每年要留多少钱才能撑起这个增速？竞争优势真能维持那么久吗？这个算例的作用，是把价格背后的假设挑明。</p>
       <p>1993 年买入 Dexter Shoe 时，伯克希尔也对企业的竞争地位有信心。它以当时价值 4.33 亿美元的伯克希尔股票付款。后来巴菲特回顾，所看重的竞争优势很快消失。分析这笔投资要做两张表，一张重建收购日对标的未来现金流的估值，一张估让出去的母公司股份。多年后股份的市值说明了机会成本，收购日评价仍须用当时的信息。</p>
-      <p>把这两案一同摆上桌，还有一个会影响今天研究的问题。企业有高回报的存量生意，能否在新地域或新品类用同样回报扩张？如果扩张需要不同渠道、资本和客户关系，新投资应单独证明。</p>
-      <p class="question"><strong>复盘问题</strong>　收购前能查到哪些渠道、消费者或竞品证据？分别写出会缩短竞争优势持续期的两条证据。</p>
+      <p class="question"><strong>带回自己的研究</strong>　拿你正在看的公司试一遍。先估三年不扩张时能分出多少现金，再算支持新业务必须留下多少钱。如果市场价只有在成功扩张时才划算，找一条渠道或客户证据来检验这个假设。</p>
       <h3>文献</h3>
       <ul class="sources">
         <li><a href="https://www.berkshirehathaway.com/letters/2007ltr.pdf">伯克希尔 2007 年股东信</a> · 两宗收购与资本需求的回顾</li>
         <li><a href="https://www.berkshirehathaway.com/letters/2014ltr.pdf">伯克希尔 2014 年股东信</a> · 用股票付款的长期机会成本</li>
       </ul>
       <div class="related"><a href="./#case-study-sees">See’s Candy 案例</a><a href="./#case-study-dexter">Dexter Shoe 案例</a><a class="contents-return" href="#contents">返回章节目录</a></div>
-    </article>
-
-    <article id="factor">
-      <p class="years">1992–1994</p>
-      <h2>低估值作为一组股票的特征</h2>
-      <p>格雷厄姆式个案分析要估某一项证券的价值。到 1990 年代，学术文献把问题放到大样本上。Fama 与 French 在 1992 年论文里用美国股票横截面考察平均回报，发现规模与账面市值比在他们的样本和模型里有解释力。于是研究者可以问，买一组高账面市值比股票，在不同区间会怎样表现。</p>
-      <p>Lakonishok、Shleifer 与 Vishny 通过不同的价值组合讨论另一种机制。投资者可能把过去的高增长外推得太远，从而在热门股票上付出过高价格。读两篇论文时要分别记下样本、组合构造和检验口径。一个收益差可以和多种解释相容，区分解释需要看坏状态、风险承担或市场预期本身的证据。</p>
-      <p>这条支线对有经验的投资人尤其有用。它提供了一个机会成本基准。个股研究花了大量时间，最终回报也许大部分来自长期暴露在某类便宜资产上。反过来，组合有效也没有替你核实某家公司的资产质量和融资风险。</p>
-      <p class="question"><strong>复盘问题</strong>　挑一个价值信号，先写形成日可用的财报、退市处理、成本和可买到的规模，再比较样本内与样本外。</p>
-      <h3>文献</h3>
-      <ul class="sources">
-        <li><a href="https://doi.org/10.1111/j.1540-6261.1992.tb04398.x">Fama 与 French，1992 年论文</a> · 横截面证据</li>
-        <li><a href="https://www.nber.org/papers/w4360">Lakonishok、Shleifer 与 Vishny，NBER 工作论文</a> · 外推与风险的检验</li>
-      </ul>
-      <div class="related"><a href="./#lesson-evidence">价值因子与历史证据</a><a href="../#factor-monitor-module">进入投研站因子监控</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+      <p class="case-next"><a href="#crisis">下一章：看对了价值，却等不到兑现怎么办？ →</a></p>
     </article>
 
     <article id="crisis">
-      <p class="years">2008 年 9 月</p>
+      <p class="years">判断错了能撑多久 · 2008 年 9 月</p>
       <h2>危机里谁还能提供资本</h2>
       <p>9 月 15 日雷曼申请破产。次日，一只持有雷曼商业票据的货币基金宣布无法继续按每份 1 美元赎回，赎回压力向同类资金扩散。在这个背景下看成交价格，要同时读发行人和持有人两张资产负债表。前者给出未来能否偿付，后者解释为什么有人今天必须卖。</p>
       <p>Oaktree 的行动体现了此前准备好可部署资金的价值。按 Howard Marks 2023 年回顾，Bruce Karsh 团队从 9 月 18 日至年底投入约 60 亿美元。将这篇回顾与 2008 年 9 月 19 日的备忘录对读，可以看见决策时保留的不确定性。执行投资需要逐笔评估回收、顺位和等待时间，部署金额本身只说明规模。</p>
       <p>9 月 23 日，高盛宣布伯克希尔同意投入 50 亿美元，换取票息 10% 的累积永续优先股及权证，交易在 10 月 1 日交割。二级市场折价买债和直接给一家机构融资，回报结构各自不同。前者要重建买入成本与债权回收，后者要逐项估派息、赎回和权证。</p>
-      <p class="question"><strong>复盘问题</strong>　先假设一时无法卖出，再画发行人的偿付路径。什么情况下，你的资金会比它更早耗尽？</p>
+      <h3>50 亿美元买了哪几项回报？</h3>
+      <p>第一项是优先股股息，按面值算每年 5 亿美元，前提是公司有能力并获准支付。第二项是赎回，高盛可以按面值加 10% 赎回。第三项是五年期权证，原始行权价每股 115 美元，可购买约 4,348 万股。如果到期股价低于行权价，原条款下权证没有内在价值。三项加在一起才是这笔交易，10% 表示优先股票息。</p>
+      <p>2011 年 4 月，高盛支付 55 亿美元加应计未付股息，赎回优先股。当时权证仍在，属于另一笔待计算的回报。事后看到本金回来，容易忘记入场时的关键风险：优先股排在普通股之前，但排在债务之后。假如高盛无法继续融资，优先股也可能损失本金。</p>
+      <h3>股价跌了，一定是捡便宜吗？</h3>
+      <p>用一张简表把顺位算出来。假设一家公司的债务先拿 80，优先股最多再拿 20，剩下才归普通股。数字为教学假设，高盛的实际资本结构远比这复杂。</p>
+      <table class="decision-table">
+        <caption>可分配价值下降时，各层证券能拿回多少</caption>
+        <thead><tr><th scope="col">可分配价值</th><th scope="col">债权</th><th scope="col">优先股</th><th scope="col">普通股</th></tr></thead>
+        <tbody><tr><th scope="row">130</th><td>80</td><td>20</td><td>30</td></tr><tr><th scope="row">90</th><td>80</td><td>10</td><td>0</td></tr><tr><th scope="row">60</th><td>60</td><td>0</td><td>0</td></tr></tbody>
+      </table>
+      <p>这也解释了为何 Oaktree 要在危机前准备能等的资金。就算按合同最终能收回 80，买方若在回收前遭遇赎回，也可能不得不在最差的时候卖掉。研究要同时写出两张时间表：发行人何时必须还钱，自己的资金又能留多久。</p>
+      <p class="question"><strong>带回自己的研究</strong>　选一家公司，把到期债务、最低现金余额和可能的再融资条件摆在同一页。再延迟一年兑现，看看是价值下调，还是你先被迫卖出。</p>
       <h3>文献</h3>
       <ul class="sources">
         <li><a href="https://www.federalreservehistory.org/essays/support-for-specific-institutions">美联储历史档案</a> · 雷曼与货币基金赎回</li>
@@ -181,8 +196,45 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
         <li><a href="https://www.oaktreecapital.com/insights/memo/taking-the-temperature">Taking the Temperature，2023 年</a> · 事后回顾和部署规模</li>
         <li><a href="https://www.sec.gov/Archives/edgar/data/886982/000095012308011720/y71480e8vk.htm">高盛 2008 年 9 月 8-K</a> · 同期融资条款</li>
         <li><a href="https://www.sec.gov/Archives/edgar/data/886982/000095012308011959/y71604e8vk.htm">高盛 2008 年 10 月 8-K</a> · 交割</li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/886982/000119312512085822/d276319d10k.htm">高盛 2011 年 10-K</a> · 优先股赎回</li>
       </ul>
       <div class="related"><a href="./#case-study-oaktree">Oaktree 案例</a><a href="./#case-study-goldman">高盛优先股与权证</a><a href="../#liquidity-module">进入投研站流动性分析</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+      <h3>写一页自己的投资底稿</h3>
+      <p>先用一句话写你买到的权利，接着列三种情景下股东能拿到的现金和时间。算出你愿付的最高价，再写下最需要验证的事实。最后做一次资金检查：如果最坏情景持续两年，你靠什么持有？这页底稿留到下一次财报，用新证据逐条检查。</p>
+      <p class="case-next"><a href="./#learn">回到流派案例，用这四个问题再读一宗交易 →</a></p>
+    </article>
+
+    <h2 class="reading-divider">延伸阅读</h2>
+
+    <article id="disclosure">
+      <p class="years">1920 年代至 1934 年</p>
+      <h2>价格之外，去哪里找证据</h2>
+      <p>格雷厄姆研究北方管线时，公司的交易价格只告诉他市场肯付多少。监管系统留下的另一本账才告诉他公司拥有什么。他从州际商务委员会的申报材料里寻找可变现的证券，再追问有多少是管道业务确实需要的储备。即使答案对股东有利，钱还在公司手里，必须研究股东能否推动分派。</p>
+      <p>1929 年股灾和随后展开的调查，暴露了证券市场在发行、交易和披露上的问题。美国 1933 年《证券法》建立公开发行的联邦披露框架，1934 年《证券交易法》建立 SEC 并推进持续报告。同一年，格雷厄姆与多德出版《证券分析》。制度改变了研究者能取得什么资料，证券分析则提供了一套把资料转化为价格判断的方法。</p>
+      <p>这里最容易被忽略的是样本选择。北方管线留下的是一宗有行动路径的折价案例。倘若公司需要那些资产持续经营，或投资者无法推动分派，估值表上的流动资产和股东手中的现金之间还隔着很远。</p>
+      <p class="question"><strong>复盘问题</strong>　把北方管线换成没有明确催化剂的小股东持仓，你会在哪个日期用什么证据重新评估？</p>
+      <h3>文献</h3>
+      <ul class="sources">
+        <li><a href="https://www.sec.gov/files/about/annual_report/1944.pdf">SEC 首十年报告</a> · 制度沿革</li>
+        <li><a href="https://rpc.cfainstitute.org/-/media/documents/book/rf-publication/1977/rf-v1977-n1-4731-pdf.pdf">Kahn 与 Milne 的格雷厄姆访谈与传记</a> · 事后回忆和研究</li>
+        <li><a href="https://business.columbia.edu/heilbrunn/about/valueinvestinghistory">哥伦比亚商学院价值投资历史</a> · 教学及出版背景</li>
+      </ul>
+      <div class="related"><a href="./#case-study-northpipe">北方管线案例</a><a href="#sanborn-lab">用 Sanborn Map 演算折价</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+    </article>
+
+    <article id="factor">
+      <p class="years">1992–1994</p>
+      <h2>低估值作为一组股票的特征</h2>
+      <p>前面几章问的是「这家公司值多少钱」。Fama 和 French 在 1992 年的论文里问了另一个问题：把许多美国股票放到一起比较，哪些特征能解释平均收益的差别？在他们用的样本和模型里，公司的市值，以及账面净资产与市值之比，都有解释力。</p>
+      <p>Lakonishok、Shleifer 和 Vishny 提出一种可能：投资者太相信高增长会延续，为热门股付贵了。要比较这些说法，可以去看便宜股在哪些年份跑输、那些年份的经济状况怎样，以及当初人们对两类公司的增长各有多乐观。</p>
+      <p>把这个问题带回自己的组合。假如你的选股长期偏好低估值，那么先和一个可买到的低估值组合比较，再看自己额外赚到了多少。这样才知道深入研究某家公司，给组合带来了什么。</p>
+      <p class="question"><strong>复盘问题</strong>　挑一个价值信号，先写形成日可用的财报、退市处理、成本和可买到的规模，再比较样本内与样本外。</p>
+      <h3>文献</h3>
+      <ul class="sources">
+        <li><a href="https://doi.org/10.1111/j.1540-6261.1992.tb04398.x">Fama 与 French，1992 年论文</a> · 横截面证据</li>
+        <li><a href="https://www.nber.org/papers/w4360">Lakonishok、Shleifer 与 Vishny，NBER 工作论文</a> · 外推与风险的检验</li>
+      </ul>
+      <div class="related"><a href="./#lesson-evidence">价值因子与历史证据</a><a href="../#factor-monitor-module">进入投研站因子监控</a><a class="contents-return" href="#contents">返回章节目录</a></div>
     </article>
 
     <article id="japan">
@@ -214,6 +266,20 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
         <li><a href="https://cup.columbia.edu/book/what-i-learned-about-investing-from-darwin/9780231203487/">哥伦比亚大学出版社书目</a> · 普拉萨德原书与方法背景</li>
       </ul>
       <div class="related"><a href="./#case-study-page-industries">Page Industries 案例</a><a href="./#lesson-darwin">达尔文视角与长期持有</a><a class="contents-return" href="#contents">返回章节目录</a></div>
+    </article>
+
+    <article id="tidewater">
+      <p class="years">供给周期 · 2023–2024</p>
+      <h2>Tidewater：日租金涨了，现金能留下多少？</h2>
+      <p>研究海上支援船，可以从租船人的处境想起。钻井和生产现场需要合适的船，船型、规格和能到岗的时间都有限制。行业有多少条船，与客户现在能租到几条，是两个不同的数。供给偏紧时，船东容易谈到更高的租金。停航船复出或新船交付后，这个优势可能很快消失。</p>
+      <p>Tidewater 的 2024 年 10-K 披露，全公司平均日租金由 2023 年的 16,802 美元升到 21,273 美元，涨了 26.6%，总利用率却从 79.1% 略降到 79.0%。这一年的改善主要体现在工作日的租金上。还要接着查每个海区、船队构成和合同换签，才能判断租金增长有多少能延续。公司同期每个活跃船日的经营成本也从 7,615 美元升至 8,760 美元。</p>
+      <h3>租金高的时候，还有哪些钱要付？</h3>
+      <p>用一条假想的船演算。每天 2 万美元，一年工作 300 天，收入 600 万美元。如果经营、坞修和分摊的利息等现金支出共 470 万，剩下 130 万。若日租金跌到 1.6 万，工作天数降到 250 天，收入变成 400 万。即使支出维持原水平，这条船也会缺 70 万美元。这只是教学假设，目的是看清租金和工作天数一起掉下来时会发生什么。</p>
+      <p>拿周期高点的利润给股票定价，容易把临时稀缺当成长期竞争优势。要估值，可以分别给已签合同和待续约的船做收益表，再用中周期租金重算，并排上坞修和到期债务。若只在接近景气高点时才有足够现金，估值对新船订单、复航进度和客户开支就会特别敏感。</p>
+      <p class="question"><strong>带回自己的研究</strong>　对比两年平均日租金时先看船型和地区。找出下一批可复航的船及其所需时间，这往往比猜油价更能检验供给判断。</p>
+      <h3>文献</h3>
+      <ul class="sources"><li><a href="https://www.sec.gov/Archives/edgar/data/98222/000143774925005487/tdw20241231_10k.htm">Tidewater 2024 年 10-K</a> · 全公司运营数据和计算口径</li></ul>
+      <div class="related"><a href="./#case-study-tidewater">Robotti 的 Tidewater 案例</a><a href="./#lesson-cycle">与钻井平台的供给周期对照</a><a class="contents-return" href="#contents">返回章节目录</a></div>
     </article>
 
     <section class="lab" id="sanborn-lab" aria-labelledby="lab-title">

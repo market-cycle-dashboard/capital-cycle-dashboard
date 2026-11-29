@@ -25,12 +25,14 @@ h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:52px;font-weight:
 .hero-links a{color:#fff8e4;padding:8px 0;font-weight:700}
 .photo-credit{display:block;text-align:right;font-size:11px}
 .photo-credit a{color:#f7f3e7;background:#142e27e8;padding:3px 5px}
-.archive-index{margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.archive-index{margin-bottom:16px;border-bottom:1px solid var(--line);padding:12px 0 14px}
 .archive-index h2{font:800 23px/1.3 "Noto Serif CJK SC","Songti SC",serif;margin-bottom:8px}
-.archive-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 20px}
-.archive-links a{border-top:1px solid var(--line);display:block;padding:7px 0;text-decoration:none;line-height:1.5}
+.archive-intro{max-width:56em;color:var(--muted);margin-bottom:12px}
+.archive-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 20px}
+.archive-links a{border-top:2px solid #a77f45;display:block;padding:7px 0;text-decoration:none;line-height:1.5}
 .archive-links a:hover strong{text-decoration:underline}
-.archive-links span{display:block;font-size:12px;color:var(--muted)}
+.archive-links span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+@media(max-width:830px){.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #map-title{font:800 23px/1.3 "Noto Serif CJK SC","Songti SC",serif;margin-bottom:10px}
 @media(max-width:660px){
   header.hero{padding:18px 17px 12px}
@@ -260,16 +262,27 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
   <div class="wrap">
     <a class="site-return" href="../">← 返回资本周期</a>
     <h1>价值投资档案馆</h1>
-    <p class="hero-intro">从格雷厄姆的资产折价到危机中的资本配置，沿原始文献重读投资史。把每一次买入放回当年的信息、价格与约束之中。</p>
+    <p class="hero-intro">一笔投资值多少钱，要看你买到什么、它能给你多少现金，以及你能等多久。从四组真实交易开始，把判断一步步做出来。</p>
     <nav class="hero-links" aria-label="档案馆入口">
-      <a href="history.html">读价值投资史 →</a>
-      <a href="#learn">按流派读案例 ↓</a>
+      <a href="#reading-path">从四个问题读起 ↓</a>
+      <a href="history.html">价值投资史 →</a>
     </nav>
     <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Stockexchange.jpg">纽约证券交易所交易大厅，1908 年 · Helen D. van Eaton</a></small>
   </div>
 </header>
 <main class="wrap">
+  <section class="archive-index" id="reading-path" aria-labelledby="archive-title">
+    <h2 id="archive-title">一笔投资，四个问题</h2>
+    <p class="archive-intro">先弄清股东有权拿到什么，再估企业能给出多少现金。把这笔现金与买价比较，最后算一算判断出错或兑现推迟时，你还能不能等。</p>
+    <div class="archive-links">
+      <a href="history.html#sanborn"><strong>买到什么权利？</strong><span>Sanborn Map · 每股有 65 美元证券，为何股东拿不到？</span></a>
+      <a href="history.html#geico"><strong>利润怎样变成现金？</strong><span>GEICO · 直销成本低，为什么还会亏到接近破产？</span></a>
+      <a href="history.html#compounders"><strong>什么价格值得付？</strong><span>See’s 与 Dexter · 一块新增利润要花多少本钱？</span></a>
+      <a href="history.html#crisis"><strong>判断错了能撑多久？</strong><span>2008 年高盛与 Oaktree · 票息、受偿顺位和能等的资金</span></a>
+    </div>
+  </section>
   <nav class="page-links" aria-label="页面章节">
+    <a href="#learn">流派案例</a>
     <a href="#research-topics">研究专题</a>
     <a href="#case-compare">比较案例</a>
     <a href="#map-title">人物关系地图</a>
@@ -277,18 +290,10 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
     <a href="#case-title">案例库</a>
     <a href="#bibliography" id="bibliography-link">文献索引</a>
   </nav>
-  <section class="archive-index" aria-labelledby="archive-title">
-    <h2 id="archive-title">从历史开始</h2>
-    <div class="archive-links">
-      <a href="history.html#disclosure"><span>1920 年代至 1934 年</span><strong>价格之外，去哪里找证据</strong></a>
-      <a href="history.html#geico"><span>1948–1996</span><strong>四次走进 GEICO</strong></a>
-      <a href="history.html#sanborn-lab"><span>1958 年价格截面</span><strong>Sanborn Map 复盘工作台</strong></a>
-    </div>
-  </section>
   <section class="learning" id="learn" aria-labelledby="learn-title">
     <h2 id="learn-title">按流派读案例</h2>
     <div class="case-curriculum" id="case-curriculum"></div>
-    <h2 id="research-topics">按研究问题选专题</h2>
+    <h2 id="research-topics">研究专题</h2>
     <nav class="lesson-nav" id="lesson-nav" aria-label="学习主题"></nav>
     <div id="lesson-panels"></div>
   </section>
@@ -1639,6 +1644,18 @@ function dossierLink(key) {
   return link;
 }
 
+const caseReading = {
+  sanborn: "sanborn",
+  sees: "compounders",
+  dexter: "compounders",
+  goldman: "crisis",
+  oaktree: "crisis",
+  tidewater: "tidewater",
+  japan: "japan",
+  gazprom: "japan",
+  "page-industries": "nalanda"
+};
+
 function showDossierFromHash() {
   if (!location.hash.startsWith("#case-study-")) return;
   const dossier = document.getElementById(location.hash.slice(1));
@@ -1680,6 +1697,11 @@ function renderStudyTracks() {
       ]) notes.append(el("dt", label), el("dd", description));
       const links = el("div", "", "track-links");
       for (const ref of refs) links.append(source(ref));
+      if (Object.hasOwn(caseReading, key)) {
+        const reading = el("a", "读完整分析");
+        reading.href = "history.html#" + caseReading[key];
+        links.append(reading);
+      }
       if (key === "sanborn") {
         const replay = el("a", "打开复盘工作台");
         replay.href = "history.html#sanborn-lab";
