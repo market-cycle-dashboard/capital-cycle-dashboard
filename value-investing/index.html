@@ -21,8 +21,6 @@ header.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:l
 .wrap{width:min(1420px,100%);margin:auto}
 h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:52px;font-weight:800;line-height:1.24;margin:16px 0 8px}
 .hero-intro{max-width:38em;color:#f0f6f1;font-size:16px}
-.hero-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:9px 0}
-.hero-links a{color:#fff8e4;padding:8px 0;font-weight:700}
 .photo-credit{display:block;text-align:right;font-size:11px}
 .photo-credit a{color:#f7f3e7;background:#142e27e8;padding:3px 5px}
 .archive-index{margin-bottom:16px;border-bottom:1px solid var(--line);padding:12px 0 14px}
@@ -32,6 +30,16 @@ h1{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:52px;font-weight:
 .archive-links a{border-top:2px solid #a77f45;display:block;padding:7px 0;text-decoration:none;line-height:1.5}
 .archive-links a:hover strong{text-decoration:underline}
 .archive-links span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+body.archive-routed .hero{padding-block:14px}
+body.archive-routed .hero h1{font-size:29px;margin:2px 0}
+body.archive-routed .hero-image,body.archive-routed .hero-intro,body.archive-routed .photo-credit{display:none}
+.archive-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--line);padding:0 0 6px;background:var(--page)}
+.archive-nav a,.archive-subnav a{display:inline-flex;align-items:center;min-height:42px;font-weight:700}
+.archive-nav a[aria-current],.archive-subnav a[aria-current]{color:var(--ink);text-decoration-thickness:3px}
+.archive-subnav{position:sticky;top:49px;z-index:4;display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 15px;font-size:13px;background:var(--page)}
+[hidden]{display:none!important}
+[data-archive-view]{scroll-margin-top:12px}
+body.archive-routed main :target{scroll-margin-top:104px}
 @media(max-width:830px){.archive-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #map-title{font:800 23px/1.3 "Noto Serif CJK SC","Songti SC",serif;margin-bottom:10px}
 @media(max-width:660px){
@@ -77,6 +85,7 @@ main{padding:24px}
 .empty{grid-column:1/-1;padding:20px;border:1px solid var(--line);border-radius:6px}
 .detail{min-width:0;background:var(--panel);border:1px solid #c9d5c9;border-top:4px solid var(--accent);border-radius:7px;padding:16px}
 .layout>.detail{position:sticky;top:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-gutter:stable}
+body.archive-routed .layout>.detail{top:100px;max-height:calc(100dvh - 112px)}
 .detail-section{border-top:1px solid var(--line);margin-top:12px}
 .detail-section>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:750}
 .detail-section>summary:focus-visible,.detail h2:focus-visible{outline:2px solid #236daa;outline-offset:2px}
@@ -116,8 +125,6 @@ dialog .detail{border:0}
 .case-controls select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid #b9c6ba;padding:5px}
 .quiet[aria-pressed="true"]{background:#ddece3;border-color:#32735b;color:#143b2e}
 .relation .record{color:var(--muted);font-size:11px;margin-top:2px}
-.page-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 10px;font-size:13px}
-.page-links a{display:inline-flex;align-items:center;min-height:36px}
 #learn,#map-search,#history,#case-compare,#case-title,#bibliography,.lesson-panel,.history-list li{scroll-margin-top:16px}
 .learning{margin-bottom:20px}
 .learning h2{font:800 25px/1.3 "Noto Serif CJK SC","Songti SC",serif;margin:0 0 10px}
@@ -200,7 +207,7 @@ dialog .detail{border:0}
 .bibliography .source-controls{margin:10px 0}
 .source-controls input{width:min(100%,25rem)}
 .source-list a{font-size:13px}
-@media(max-width:830px){.history-list,.source-list{grid-template-columns:repeat(2,minmax(0,1fr))}.page-links a{min-height:44px}}
+@media(max-width:830px){.history-list,.source-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.history-list,.source-list{grid-template-columns:minmax(0,1fr)}.source-controls input{flex:1 1 12rem;min-width:0}}
 .section h2{font:800 23px/1.35 "Noto Serif CJK SC","Songti SC",serif;margin-bottom:10px}
 .route-list,.events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 21px;list-style:none;margin:0;padding:0}
@@ -263,15 +270,23 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
     <a class="site-return" href="../">← 返回资本周期</a>
     <h1>价值投资档案馆</h1>
     <p class="hero-intro">一笔投资值多少钱，要看你买到什么、它能给你多少现金，以及你能等多久。从四组真实交易开始，把判断一步步做出来。</p>
-    <nav class="hero-links" aria-label="档案馆入口">
-      <a href="#reading-path">从四个问题读起 ↓</a>
-      <a href="history.html">价值投资史 →</a>
-    </nav>
     <small class="photo-credit"><a href="https://commons.wikimedia.org/wiki/File:Stockexchange.jpg">纽约证券交易所交易大厅，1908 年 · Helen D. van Eaton</a></small>
   </div>
 </header>
 <main class="wrap">
-  <section class="archive-index" id="reading-path" aria-labelledby="archive-title">
+  <nav class="archive-nav" aria-label="档案馆">
+    <a href="#reading-path" data-group-link="directory">目录</a>
+    <a href="history.html">精读</a>
+    <a href="#learn" data-group-link="cases">案例</a>
+    <a href="#bibliography" data-group-link="references">查阅</a>
+  </nav>
+  <nav class="archive-subnav" data-nav-group="cases" aria-label="案例导航" hidden>
+    <a href="#learn">流派案例</a><a href="#research-topics">研究专题</a><a href="#case-title">案例索引</a><a href="#case-compare">并排比较</a>
+  </nav>
+  <nav class="archive-subnav" data-nav-group="references" aria-label="查阅导航" hidden>
+    <a href="#bibliography">文献索引</a><a href="#map-title">人物关系</a><a href="#history">大事年表</a>
+  </nav>
+  <section class="archive-index" id="reading-path" data-archive-view="directory" data-archive-group="directory" aria-labelledby="archive-title">
     <h2 id="archive-title">一笔投资，四个问题</h2>
     <p class="archive-intro">先弄清股东有权拿到什么，再估企业能给出多少现金。把这笔现金与买价比较，最后算一算判断出错或兑现推迟时，你还能不能等。</p>
     <div class="archive-links">
@@ -281,28 +296,23 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
       <a href="history.html#crisis"><strong>判断错了能撑多久？</strong><span>2008 年高盛与 Oaktree · 票息、受偿顺位和能等的资金</span></a>
     </div>
   </section>
-  <nav class="page-links" aria-label="页面章节">
-    <a href="#learn">流派案例</a>
-    <a href="#research-topics">研究专题</a>
-    <a href="#case-compare">比较案例</a>
-    <a href="#map-title">人物关系地图</a>
-    <a href="#history">大事年表</a>
-    <a href="#case-title">案例库</a>
-    <a href="#bibliography" id="bibliography-link">文献索引</a>
-  </nav>
-  <section class="learning" id="learn" aria-labelledby="learn-title">
+  <section class="learning" id="learn" data-archive-view="learn" data-archive-group="cases" aria-labelledby="learn-title" hidden>
     <h2 id="learn-title">按流派读案例</h2>
     <div class="case-curriculum" id="case-curriculum"></div>
-    <h2 id="research-topics">研究专题</h2>
+  </section>
+  <section class="learning" id="research-topics" data-archive-view="research-topics" data-archive-group="cases" aria-labelledby="topics-title" hidden>
+    <h2 id="topics-title">研究专题</h2>
     <nav class="lesson-nav" id="lesson-nav" aria-label="学习主题"></nav>
     <div id="lesson-panels"></div>
   </section>
+  <section data-archive-view="map-title" data-archive-group="references" aria-labelledby="map-title" hidden>
+  <h2 id="map-title">全球价值投资人物关系地图</h2>
   <details class="assessment" id="assessment">
     <summary><strong>研究方法与取样范围</strong><span> 思想史、关系证据、地域与样本偏差</span></summary>
     <p>最重要的修正来自 GEICO。Graham–Newman 早在 1948 年就投资了这家有成本优势的保险商。巴菲特随后亲自研究它。格雷厄姆到芒格的演变，体现为商业质量、买入价格、持有期和再投资在组合中的权重变化。</p>
+    <p>按人物常用的研究方法分组，部分人物跨组。关系图分别记录事件发生的时间和文献出版的日期，日期待考的关系保留出处。</p>
     <div class="assessment-grid" id="audit"></div>
   </details>
-  <h2 id="map-title">全球价值投资人物关系地图</h2>
   <div class="controls" id="map-search" aria-label="地图搜索">
     <form class="search" id="search">
       <label class="sr" for="query">搜索人物、机构或案例</label>
@@ -329,7 +339,16 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
     </div>
     <aside class="detail" id="details" aria-label="所选人物资料"></aside>
   </div>
-  <section class="section" id="history" aria-labelledby="history-title">
+  <section class="section" aria-labelledby="cross-title">
+    <h2 id="cross-title">跨圈关系</h2>
+    <ul class="route-list" id="routes"></ul>
+  </section>
+  <section class="section" aria-labelledby="forum-title">
+    <h2 id="forum-title">论坛与研究网络</h2>
+    <ul class="events" id="events"></ul>
+  </section>
+  </section>
+  <section class="section" id="history" data-archive-view="history" data-archive-group="references" aria-labelledby="history-title" hidden>
     <h2 id="history-title">大事年表</h2>
     <div class="case-controls">
       <label class="filter">类型 <select id="history-filter">
@@ -338,11 +357,7 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
     </div>
     <ol class="history-list" id="history-items"></ol>
   </section>
-  <section class="section" aria-labelledby="cross-title">
-    <h2 id="cross-title">跨圈关系</h2>
-    <ul class="route-list" id="routes"></ul>
-  </section>
-  <section class="section" id="case-compare" aria-labelledby="compare-title">
+  <section class="section" id="case-compare" data-archive-view="case-compare" data-archive-group="cases" aria-labelledby="compare-title" hidden>
     <h2 id="compare-title" tabindex="-1">比较案例</h2>
     <p>选两个案例并读。分别找出回报来源、价值兑现的条件，以及会推翻判断的证据。</p>
     <div class="compare-controls">
@@ -353,8 +368,8 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
     <div id="compare-cards" class="study-cases"></div>
     <a class="section-link" href="#case-title">浏览案例库</a>
   </section>
-  <section class="section" aria-labelledby="case-title">
-    <h2 id="case-title">案例库</h2>
+  <section class="section" data-archive-view="case-title" data-archive-group="cases" aria-labelledby="case-title" hidden>
+    <h2 id="case-title">案例索引</h2>
     <div class="case-controls">
       <label class="filter">筛选案例 <select id="case-filter"><option value="">全部</option><option value="downside">亏损或受限</option><option value="compare">同公司／同机制</option></select></label>
       <p>用股东能拿到的现金、催化剂、退出通道和资金期限检查下行。案例中的检验问题是研究推演。</p>
@@ -364,13 +379,9 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
       <tbody id="cases"></tbody>
     </table>
   </section>
-  <section class="section" aria-labelledby="forum-title">
-    <h2 id="forum-title">论坛与研究网络</h2>
-    <ul class="events" id="events"></ul>
-  </section>
-  <section class="section" id="bibliography" aria-labelledby="bibliography-title">
+  <section class="section" id="bibliography" data-archive-view="bibliography" data-archive-group="references" aria-labelledby="bibliography-title" hidden>
     <h2 id="bibliography-title">文献索引</h2>
-    <details class="bibliography" id="source-panel">
+    <details class="bibliography" id="source-panel" open>
       <summary id="source-summary">浏览文献</summary>
       <p>同期披露可核对合同、持仓与时间，当事人回顾有助于理解决策。用工作论文、期刊论文和数据说明核对研究口径。</p>
       <div class="controls source-controls">
@@ -381,7 +392,7 @@ footer{margin:19px 0 4px;color:var(--muted);font-size:12px}
       <ul class="source-list" id="source-items"></ul>
     </details>
   </section>
-  <footer>各组按主要研究方法归纳，部分人物横跨多个方法。地区标签覆盖机构所在地、职业经历或研究市场，用于导航。关系时间记录事件或比较时期，文献日期记录出处的日期。日期待考的关系保留证据范围。当事人回顾与同期披露可交叉核对，持仓和交易均为历史记录。</footer>
+  <footer><a href="../">返回资本周期</a></footer>
 </main>
 <dialog id="person" aria-label="人物与关系详情">
   <form method="dialog" class="dialog-bar"><button class="quiet" type="submit">关闭详情</button></form>
@@ -1417,6 +1428,7 @@ function degreeOf(id) {
   return peers.size ? "关系 " + peers.size : "";
 }
 function jumpToNode(id) {
+  openArchiveView("map-title");
   choose(id);
   if (!mobile.matches) {
     const card = nodeButtons.get(id);
@@ -1475,8 +1487,7 @@ function renderBibliography() {
     count.textContent = found + "／" + ids.length + " 条文献";
   };
   input.addEventListener("input", updateList);
-  document.querySelector("#bibliography-link").addEventListener("click", () => { panel.open = true; });
-  if (location.hash === "#bibliography") panel.open = true;
+  panel.open = true;
   updateList();
 }
 
@@ -1718,8 +1729,6 @@ function renderStudyTracks() {
     section.append(heading, body);
     curriculum.append(section);
   }
-  requestAnimationFrame(showDossierFromHash);
-  window.addEventListener("hashchange", showDossierFromHash);
 }
 
 function studyCase(record) {
@@ -1752,6 +1761,7 @@ function renderCaseComparison() {
 }
 
 function openComparison() {
+  openArchiveView("case-compare");
   renderCaseComparison();
   const title = document.querySelector("#compare-title");
   title.focus({preventScroll:true});
@@ -1867,8 +1877,41 @@ function renderLearning() {
   renderCaseComparison();
 
   showLesson(lessons[0].id);
-  requestAnimationFrame(showLessonFromHash);
-  window.addEventListener("hashchange", showLessonFromHash);
+}
+
+const archiveViews = [...document.querySelectorAll("[data-archive-view]")];
+const archiveGroupLinks = [...document.querySelectorAll("[data-group-link]")];
+const archiveSubnavs = [...document.querySelectorAll("[data-nav-group]")];
+
+function updateArchiveView(scroll = true) {
+  const target = document.getElementById(location.hash.slice(1));
+  const view = target?.closest("[data-archive-view]") || archiveViews[0];
+  const groupName = view.dataset.archiveGroup;
+  for (const item of archiveViews) item.hidden = item !== view;
+  document.body.classList.toggle("archive-routed", groupName !== "directory");
+  for (const link of archiveGroupLinks) {
+    if (link.dataset.groupLink === groupName) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+  for (const nav of archiveSubnavs) {
+    nav.hidden = nav.dataset.navGroup !== groupName;
+    for (const link of nav.querySelectorAll("a")) {
+      if (link.hash === "#" + view.dataset.archiveView) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  if (groupName === "references" && view.dataset.archiveView === "bibliography") {
+    document.querySelector("#source-panel").open = true;
+  }
+  if (location.hash.startsWith("#lesson-")) showLessonFromHash();
+  else if (location.hash.startsWith("#case-study-")) showDossierFromHash();
+  else if (scroll) (target || document.querySelector(".archive-nav")).scrollIntoView({block:"start"});
+}
+
+function openArchiveView(id) {
+  if (location.hash !== "#" + id) window.history.pushState(null, "", "#" + id);
+  updateArchiveView(false);
+  document.getElementById(id).scrollIntoView({block:"start"});
 }
 
 renderBase();
@@ -1941,6 +1984,8 @@ mobile.addEventListener("change", syncTools);
 new ResizeObserver(draw).observe(graph);
 document.fonts.ready.then(draw);
 applyFilter(false);
+updateArchiveView(Boolean(location.hash));
+window.addEventListener("hashchange", () => updateArchiveView());
 </script>
 </body>
 </html>

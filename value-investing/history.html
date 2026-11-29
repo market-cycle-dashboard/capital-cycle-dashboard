@@ -21,7 +21,16 @@ h1,h2{font-family:var(--serif);line-height:1.3}
 h1{font-size:44px;margin:12px 0 8px}
 header p{max-width:64ch;color:#d5e6dc}
 main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:42px;align-items:start;padding-block:26px 40px}
-.contents{position:sticky;top:18px}
+.contents{position:sticky;top:62px;max-height:calc(100dvh - 74px);overflow:auto;scroll-margin-top:58px}
+.contents summary{cursor:pointer;font-weight:750;padding:8px 0}
+.reader-nav,.chapter-pager{display:flex;flex-wrap:wrap;gap:4px 18px}
+.reader-nav{position:sticky;top:0;z-index:2;align-items:center;padding:0 max(17px, calc((100% - 1072px) / 2));border-bottom:1px solid var(--line);background:var(--paper)}
+.reader-nav a,.chapter-pager a{display:inline-flex;align-items:center;min-height:42px;font-weight:700}
+.reader-nav a[aria-current]{color:var(--ink);text-decoration-thickness:3px}
+.reader-nav .chapter-shortcut{display:none}
+.chapter-pager{border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.contents a[aria-current]{font-weight:750;color:var(--ink);border-left:3px solid var(--accent);padding-left:8px}
+[hidden]{display:none!important}
 .contents h2{font-size:19px;margin-bottom:10px}
 .contents ol{list-style:none;padding:0;margin:0}
 .contents li{border-top:1px solid var(--line)}
@@ -29,7 +38,7 @@ main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:42px;align-items
 .contents a{display:block;padding:7px 0;text-decoration:none;font-size:14px;line-height:1.5}
 .contents a:hover{text-decoration:underline}
 .contents span,.years{display:block;color:var(--accent);font-variant-numeric:tabular-nums;font-size:13px}
-article,.lab{max-width:77ch;scroll-margin-top:20px;border-top:1px solid var(--line);padding:22px 0 30px}
+article,.lab{max-width:77ch;scroll-margin-top:56px;border-top:1px solid var(--line);padding:22px 0 30px}
 article h2,.lab h2{font-size:27px;margin:4px 0 14px}
 article h3{font-size:17px;margin:16px 0 3px}
 article p+p,.lab p+p{margin-top:10px}
@@ -64,7 +73,9 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
   header>div,main,footer{padding-inline:17px}
   h1{font-size:34px}
   main{display:block;padding-top:18px}
-  .contents{position:static;margin-bottom:22px}
+  .contents{position:static;margin-bottom:22px;max-height:none;overflow:visible}
+  .reader-nav{font-size:14px;gap:4px 15px}
+  .reader-nav .chapter-shortcut{display:inline-flex;margin-left:auto}
   .contents ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
   .contents a{min-height:44px}
   .contents-return{display:inline-block;min-height:44px}
@@ -74,18 +85,23 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
 @media print{header{background:white;color:black}header p{color:black}main{display:block}.contents,.presets{display:none}article{break-inside:avoid}}
 </style>
 <script src="sanborn.js?v=2" defer></script>
+<script src="reader.js" defer></script>
 </head>
 <body>
 <header>
   <div>
-    <a href="./">← 价值投资档案馆</a>
+    <a href="./">价值投资档案馆</a>
     <h1>价值投资史</h1>
     <p>沿着四组真实交易，重做一次投资判断。每章先看投资人当时能知道什么，再算买价和回报，最后用后来的结果检查原先的假设。</p>
   </div>
 </header>
+<nav class="reader-nav" aria-label="档案馆">
+  <a href="./">目录</a><a href="history.html" aria-current="page">精读</a><a href="./#learn">案例</a><a href="./#bibliography">查阅</a><a class="chapter-shortcut" href="#contents">章节目录</a>
+</nav>
 <main>
   <nav class="contents" id="contents" aria-label="历史章节">
-    <h2>章节目录</h2>
+    <details id="chapter-contents" open>
+    <summary>章节目录</summary>
     <h3>主线精读</h3>
     <ol>
       <li><a href="#sanborn"><span>买到什么权利</span>Sanborn Map 的折价</a></li>
@@ -102,8 +118,9 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
       <li><a href="#tidewater"><span>2023–2024</span>Tidewater 的日租金能留住吗？</a></li>
       <li><a href="#sanborn-lab">复盘工作台 · Sanborn Map</a></li>
     </ol>
+    </details>
   </nav>
-  <div>
+  <div id="reader-content">
     <article id="sanborn">
       <p class="years">买到什么权利 · 1958–1960</p>
       <h2>Sanborn Map：便宜的资产，谁能拿到手？</h2>
@@ -311,6 +328,7 @@ footer{border-top:1px solid var(--line);padding-block:15px 22px;font-size:14px}
       </form>
       <div class="related"><a href="./#case-study-sanborn">完整案例</a><a href="https://buffett-letters.com/en/02-letters/partnership/1960-Partnership-Letter">1960 年合伙人信转录</a><a class="contents-return" href="#contents">返回章节目录</a></div>
     </section>
+    <nav class="chapter-pager" aria-label="前后篇" hidden></nav>
   </div>
 </main>
 <footer><a href="./#learn">按流派继续读案例</a>　 <a href="./#bibliography">查阅文献索引</a></footer>
