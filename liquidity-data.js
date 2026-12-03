@@ -1,5 +1,5 @@
 window.LIQUIDITY_PIPE_DATA = {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "source": "FRED public CSV",
   "model": {
     "name": "Dollar Liquidity Pipe Score",
@@ -50,17 +50,17 @@ window.LIQUIDITY_PIPE_DATA = {
     }
   },
   "latest": {
-    "date": "2026-11-25",
-    "score": 47,
-    "pressure": 53,
+    "date": "2026-12-02",
+    "score": 45,
+    "pressure": 55,
     "state": "中性震荡",
-    "netLiquidity": 5829.7,
-    "fedAssets": 6732,
-    "tga": 902,
-    "rrp": 0.3,
+    "netLiquidity": 5774.2,
+    "fedAssets": 6737.8,
+    "tga": 962.7,
+    "rrp": 0.9,
     "reserves": 2799.7,
-    "dollarIndex": 124.1,
-    "sofrIorb": 0.05,
+    "dollarIndex": 123.99,
+    "sofrIorb": 0.09,
     "xeurbiBasis": null
   },
   "history": [
@@ -8756,6 +8756,20 @@ window.LIQUIDITY_PIPE_DATA = {
       "reserves": 2799.7,
       "dollarIndex": 124.1,
       "sofrIorb": 0.05,
+      "xeurbiBasis": null
+    },
+    {
+      "date": "2026-12-02",
+      "score": 45,
+      "pressure": 55,
+      "state": "中性震荡",
+      "netLiquidity": 5774.2,
+      "fedAssets": 6737.8,
+      "tga": 962.7,
+      "rrp": 0.9,
+      "reserves": 2799.7,
+      "dollarIndex": 123.99,
+      "sofrIorb": 0.09,
       "xeurbiBasis": null
     }
   ]
