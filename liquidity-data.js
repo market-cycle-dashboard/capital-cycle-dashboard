@@ -1,5 +1,5 @@
 window.LIQUIDITY_PIPE_DATA = {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-08",
   "source": "FRED public CSV",
   "model": {
     "name": "Dollar Liquidity Pipe Score",
@@ -59,7 +59,7 @@ window.LIQUIDITY_PIPE_DATA = {
     "tga": 962.7,
     "rrp": 0.9,
     "reserves": 2799.7,
-    "dollarIndex": 123.99,
+    "dollarIndex": 124.41,
     "sofrIorb": 0.09,
     "xeurbiBasis": null
   },
@@ -8768,7 +8768,7 @@ window.LIQUIDITY_PIPE_DATA = {
       "tga": 962.7,
       "rrp": 0.9,
       "reserves": 2799.7,
-      "dollarIndex": 123.99,
+      "dollarIndex": 124.41,
       "sofrIorb": 0.09,
       "xeurbiBasis": null
     }
