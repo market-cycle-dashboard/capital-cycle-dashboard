@@ -1,5 +1,5 @@
 window.LIQUIDITY_PIPE_DATA = {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "source": "FRED public CSV",
   "model": {
     "name": "Dollar Liquidity Pipe Score",
